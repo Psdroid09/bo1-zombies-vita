@@ -1,11 +1,11 @@
-# PSD09 – perfil de rendimiento
+# PSD09 – rendimiento en mapas grandes
 
-Perfil inicial de prueba: límite de 30 FPS en cmdline.txt (antes 60). No modifica resolución, modelos, IA, scripts ni cantidad de zombis. El límite puede reducir variaciones si el dispositivo sostiene 30 FPS, pero no aumenta los FPS mínimos ni garantiza estabilidad. Las preferencias guardadas del menú pueden prevalecer; verificar el límite en Settings > Graphics.
+El convertidor aplica un factor de presupuesto de triángulos de 0.75 a las zonas originales de Ascension, Call of the Dead, Moon y Shangri-La. Utiliza el mecanismo existente --low-poly-scale; las armas conservan sus presupuestos originales. No cambia las texturas, la IA ni la cantidad de zombis. El límite de cmdline vuelve a 60 FPS. No implica 25% menos triángulos reales ni un aumento medido de FPS.
 
-## Instalación y reversión
-Usar el VPK original correspondiente a la versión del convertidor. Respaldar ux0:data/bo1zombies/cmdline.txt y settings.txt. Sustituir únicamente cmdline.txt con el de esta rama. Para volver al perfil original, restaurar la copia y el límite de FPS previo en el menú. No redistribuir recursos del juego.
+## Instalación
+Respaldar ux0:data/bo1zombies y settings.txt. Descargar esta rama y ejecutar BO1 Zombies Converter.bat con los archivos originales de PC y el VPK de la versión original correspondiente. Seleccionar los mapas deseados y reconvertir; copiar la salida completa siguiendo el README original. El convertidor incluye las opciones de repack en su clave de caché. No distribuir datos del juego. Verificar el límite de FPS en el menú.
 
 ## Comparación
-En Kino, usar la misma resolución, HD MODE desactivado en ambas pruebas, mismos ajustes gráficos y frecuencias, y repetir rondas 1, 5 y 10 con límites de 60 y 30 FPS. Registrar FPS y tiempos de cuadro con Settings > Dev, tirones, errores y bo1_vita.log. Si cae por debajo de 30 FPS, el límite no resuelve el cuello de botella. Probar por separado cualquier cambio posterior de IA o scripts; su semántica no está documentada en este repositorio.
+Comparar original y PSD09 en el mismo mapa, resolución, HD MODE, frecuencias y ajustes; rondas 1, 5 y 10. Registrar FPS y tiempos de cuadro desde Settings > Dev y comprobar modelos, armas, colisiones y estabilidad. Si hay problemas, restaurar los datos originales respaldados. Los mapas personalizados y las zonas compartidas no reciben este cambio específico.
 
-Estado: no probado en hardware. El motor nativo no está incluido; no se ha recompilado el VPK.
+Estado: modificación del convertidor, no del motor. No se ha ejecutado la conversión ni probado en hardware; no hay VPK nuevo ni cifras de rendimiento verificadas.
