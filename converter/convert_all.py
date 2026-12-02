@@ -1437,11 +1437,19 @@ class Converter:
                 zmap = os.path.join(DATA, "base", "zonemaps", name + ".zmap")
                 jobs.append((os.path.join(self.game, rel), zmap if os.path.isfile(zmap) else None,
                              os.path.join(self.out, rel)))
+        # PSD09: reduce the render geometry budget of selected expansive retail maps.
+        # Keep weapons at their original budgets; do not change AI or collision settings.
+        performance_maps = {"zombie_cosmodrome", "zombie_coast", "zombie_moon", "zombie_temple"}
         for m in self.maps:
             for rel, _, _ in read_inputs(os.path.join(DATA, "maps", m, "inputs.txt")):
                 name = os.path.basename(rel)[:-3]
-                jobs.append((os.path.join(self.game, rel), os.path.join(DATA, "maps", m, "zonemaps", name + ".zmap"),
-                             os.path.join(self.out, rel)))
+                job = (os.path.join(self.game, rel), os.path.join(DATA, "maps", m, "zonemaps", name + ".zmap"),
+                       os.path.join(self.out, rel))
+                if m in performance_maps:
+                    job += (0.75, ())
+                jobs.append(job)
+            if m in performance_maps:
+                note("PSD09: %s uses a 75%% model triangle budget (weapons unchanged)" % m)
         self.strip_jobs = {}
         for mod in recorded:  # (the mods' copies of game zones without the models nothing shows)
             self.strip_jobs[mod[1]] = self.plan_strip(mod)
